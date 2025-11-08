@@ -1,0 +1,29 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+   
+    
+    <h1>Event Demo</h1>
+    <button id="btn">Click me</button>
+    <div id="eventLog"></div>
+    <script>
+        const button  = document.getElementById("btn")
+        const events  = document.getElementById("eventLog")
+        button.addEventListener('click', () => {
+            console.log('Button was clicked')
+
+            const event = new CustomEvent('myEvent', {detail: 'Hello World'})
+            document.dispatchEvent(event)
+        })
+
+        document.addEventListener('myEvent', (e) => {
+            console.log('custom event received:', e.detail)
+            events.innerHTML += ` <p> CUSTOM EVENT RECEIVED: ${e.detail} </p>`
+        })
+    </script>
+</body>
+</html>
